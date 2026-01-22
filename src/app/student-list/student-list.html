@@ -1,0 +1,42 @@
+<div class="container">
+
+  <div class="card">
+    <h2 style="margin-bottom: 15px;">👨‍🎓 Registered Students</h2>
+
+    <button class="btn btn-primary" (click)="toggleTable()">
+      {{ showTable ? 'Hide Students' : 'Show Students' }}
+    </button>
+  </div>
+
+  <div class="card" *ngIf="showTable; else noTable">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Age</th>
+          <th>Type</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let s of students"
+            [ngClass]="{ senior: s.age >= 21, junior: s.age < 21 }">
+          <td>{{ s.id }}</td>
+          <td>{{ s.name }}</td>
+          <td>{{ s.email }}</td>
+          <td>{{ s.age }}</td>
+          <td>{{ getStudentType(s.age) }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noTable>
+    <div class="card">
+      <p>No students table is shown right now ❌</p>
+    </div>
+  </ng-template>
+
+</div>

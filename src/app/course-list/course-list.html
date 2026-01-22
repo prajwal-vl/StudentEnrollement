@@ -1,0 +1,25 @@
+<div class="container">
+
+  <div class="card">
+    <h2 style="margin-bottom: 15px;">📚 Available Courses</h2>
+    <p>Select a course to highlight it.</p>
+  </div>
+
+  <div class="card">
+    <ul class="course-list">
+      <li *ngFor="let c of courses"
+          (click)="selectCourse(c.id)"
+          [ngClass]="{ selected: c.id === selectedCourseId }">
+
+        <h3>{{ c.title }}</h3>
+        <p>{{ c.description }}</p>
+        <span class="credits">⭐ {{ c.credits }} credits</span>
+
+        <p *ngIf="c.id === selectedCourseId" class="selected-text">
+          ✅ Selected Course
+        </p>
+      </li>
+    </ul>
+  </div>
+
+</div>

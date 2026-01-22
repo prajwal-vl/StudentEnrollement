@@ -1,0 +1,95 @@
+<div class="container">
+
+  <div class="grid">
+
+    <!-- ✅ Add Student -->
+    <div class="card">
+      <h2>➕ Add Student</h2>
+
+      <label>Name:</label>
+      <input type="text" [(ngModel)]="newStudentName" placeholder="Enter name" />
+
+      <label>Email:</label>
+      <input type="email" [(ngModel)]="newStudentEmail" placeholder="Enter email" />
+
+      <label>Age:</label>
+      <input type="number" [(ngModel)]="newStudentAge" />
+
+      <button class="btn btn-primary" (click)="addStudent()">Add Student</button>
+    </div>
+
+    <!-- ✅ Add Course -->
+    <div class="card">
+      <h2>➕ Add Course</h2>
+
+      <label>Title:</label>
+      <input type="text" [(ngModel)]="newCourseTitle" placeholder="Course title" />
+
+      <label>Description:</label>
+      <input type="text" [(ngModel)]="newCourseDescription" placeholder="Course description" />
+
+      <label>Credits:</label>
+      <input type="number" [(ngModel)]="newCourseCredits" />
+
+      <button class="btn btn-primary" (click)="addCourse()">Add Course</button>
+    </div>
+
+  </div>
+
+  <!-- ✅ Select Student + Course and Enroll -->
+  <div class="card" style="margin-top: 20px;">
+    <h2>📝 Enroll Student</h2>
+
+    <label>Select Student:</label>
+    <select [(ngModel)]="selectedStudentId">
+      <option *ngFor="let s of students" [value]="s.id">
+        {{ s.name }} ({{ s.email }})
+      </option>
+    </select>
+
+    <label>Select Course:</label>
+    <select [(ngModel)]="selectedCourseId">
+      <option *ngFor="let c of courses" [value]="c.id">
+        {{ c.title }} ({{ c.credits }} credits)
+      </option>
+    </select>
+
+    <button class="btn btn-primary" (click)="enrollNow()">Enroll Now</button>
+  </div>
+
+  <!-- ✅ Enrollment Table -->
+  <div class="card" *ngIf="enrollments.length > 0; else noEnroll">
+    <h2>📌 Enrollment List</h2>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Student</th>
+          <th>Course</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let e of enrollments">
+          <td>{{ e.id }}</td>
+          <td>{{ e.student.name }}</td>
+          <td>{{ e.course.title }}</td>
+          <td>{{ e.status }}</td>
+          <td>
+            <button class="btn btn-danger" (click)="removeEnrollment(e.id)">Remove</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noEnroll>
+    <div class="card">
+      <p>No enrollments yet 😄</p>
+    </div>
+  </ng-template>
+
+</div>
