@@ -1,25 +1,38 @@
-<div class="container">
+<section class="page">
+  <h2>Courses</h2>
 
-  <div class="card">
-    <h2 style="margin-bottom: 15px;">📚 Available Courses</h2>
-    <p>Select a course to highlight it.</p>
-  </div>
+  <input
+    type="text"
+    [(ngModel)]="filterQuery"
+    placeholder="Filter by course title or department"
+    class="search-box"
+  />
 
-  <div class="card">
-    <ul class="course-list">
-      <li *ngFor="let c of courses"
-          (click)="selectCourse(c.id)"
-          [ngClass]="{ selected: c.id === selectedCourseId }">
+  <p *ngIf="loading">Loading courses...</p>
 
-        <h3>{{ c.title }}</h3>
-        <p>{{ c.description }}</p>
-        <span class="credits">⭐ {{ c.credits }} credits</span>
-
-        <p *ngIf="c.id === selectedCourseId" class="selected-text">
-          ✅ Selected Course
-        </p>
-      </li>
-    </ul>
-  </div>
-
-</div>
+  <table *ngIf="!loading" class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Department</th>
+        <th>Credits</th>
+        <th>Fee</th>
+        <th>Seats</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr
+        *ngFor="let course of courses | searchFilter: filterQuery"
+        [appLowSeatsHighlight]="course.availableSeats"
+      >
+        <td>{{ course.id }}</td>
+        <td>{{ course.title }}</td>
+        <td>{{ course.department }}</td>
+        <td>{{ course.credits }}</td>
+        <td>{{ course.fee | currency: 'INR' }}</td>
+        <td>{{ course.availableSeats }}/{{ course.totalSeats }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>

@@ -1,0 +1,32 @@
+[
+  {
+    "id": 101,
+    "title": "Angular Basics",
+    "description": "Intro to Angular",
+    "credits": 4,
+    "department": "Computer Science",
+    "totalSeats": 30,
+    "availableSeats": 12,
+    "fee": 15000
+  },
+  {
+    "id": 102,
+    "title": "TypeScript Advanced",
+    "description": "OOP + Type Safety",
+    "credits": 3,
+    "department": "Computer Science",
+    "totalSeats": 25,
+    "availableSeats": 2,
+    "fee": 12000
+  },
+  {
+    "id": 103,
+    "title": "Database Fundamentals",
+    "description": "Relational DB and SQL",
+    "credits": 3,
+    "department": "Information Science",
+    "totalSeats": 35,
+    "availableSeats": 8,
+    "fee": 11000
+  }
+]

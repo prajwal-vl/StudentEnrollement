@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "Prajwal",
+    "email": "prajwal@email.com",
+    "age": 20,
+    "department": "Computer Science",
+    "joinedOn": "2024-07-10"
+  },
+  {
+    "id": 2,
+    "name": "Abhijith",
+    "email": "abhijith@email.com",
+    "age": 21,
+    "department": "Information Science",
+    "joinedOn": "2024-08-19"
+  },
+  {
+    "id": 3,
+    "name": "Sharon",
+    "email": "sharon@email.com",
+    "age": 19,
+    "department": "Electronics",
+    "joinedOn": "2025-01-03"
+  }
+]

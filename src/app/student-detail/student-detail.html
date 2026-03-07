@@ -1,0 +1,12 @@
+<section class="page" *ngIf="student; else noRecord">
+  <h2>Student Details</h2>
+  <p><strong>Name:</strong> {{ student.name }}</p>
+  <p><strong>Email:</strong> {{ student.email }}</p>
+  <p><strong>Age:</strong> {{ student.age }}</p>
+  <p><strong>Department:</strong> {{ student.department }}</p>
+  <a routerLink="/students">Back to students</a>
+</section>
+
+<ng-template #noRecord>
+  <p>Student record not found.</p>
+</ng-template>

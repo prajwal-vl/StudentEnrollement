@@ -1,95 +1,98 @@
-<div class="container">
+<section class="page">
+  <h2>Enroll Student</h2>
 
   <div class="grid">
+    <form [formGroup]="studentForm" (ngSubmit)="addStudent()" class="card">
+      <h3>Add Student (Reactive Form)</h3>
+      <input type="text" formControlName="name" placeholder="Name" />
+      <small *ngIf="studentForm.controls.name.touched && studentForm.controls.name.invalid">
+        Name is required (min 3 characters).
+      </small>
 
-    <!-- ✅ Add Student -->
-    <div class="card">
-      <h2>➕ Add Student</h2>
+      <input type="email" formControlName="email" placeholder="Email" />
+      <small *ngIf="studentForm.controls.email.touched && studentForm.controls.email.invalid">
+        Enter a valid email.
+      </small>
 
-      <label>Name:</label>
-      <input type="text" [(ngModel)]="newStudentName" placeholder="Enter name" />
+      <input type="number" formControlName="age" placeholder="Age" />
+      <input type="text" formControlName="department" placeholder="Department" />
+      <button type="submit">Add Student</button>
+    </form>
 
-      <label>Email:</label>
-      <input type="email" [(ngModel)]="newStudentEmail" placeholder="Enter email" />
-
-      <label>Age:</label>
-      <input type="number" [(ngModel)]="newStudentAge" />
-
-      <button class="btn btn-primary" (click)="addStudent()">Add Student</button>
-    </div>
-
-    <!-- ✅ Add Course -->
-    <div class="card">
-      <h2>➕ Add Course</h2>
-
-      <label>Title:</label>
-      <input type="text" [(ngModel)]="newCourseTitle" placeholder="Course title" />
-
-      <label>Description:</label>
-      <input type="text" [(ngModel)]="newCourseDescription" placeholder="Course description" />
-
-      <label>Credits:</label>
-      <input type="number" [(ngModel)]="newCourseCredits" />
-
-      <button class="btn btn-primary" (click)="addCourse()">Add Course</button>
-    </div>
-
+    <form #courseForm="ngForm" (ngSubmit)="addCourse()" class="card">
+      <h3>Add Course (Template Form)</h3>
+      <input
+        type="text"
+        name="title"
+        [(ngModel)]="addCourseModel.title"
+        placeholder="Title"
+        required
+        minlength="3"
+      />
+      <input
+        type="text"
+        name="description"
+        [(ngModel)]="addCourseModel.description"
+        placeholder="Description"
+      />
+      <input type="number" name="credits" [(ngModel)]="addCourseModel.credits" min="1" max="6" />
+      <input
+        type="text"
+        name="department"
+        [(ngModel)]="addCourseModel.department"
+        placeholder="Department"
+        required
+      />
+      <button type="submit" [disabled]="courseForm.invalid">Add Course</button>
+    </form>
   </div>
 
-  <!-- ✅ Select Student + Course and Enroll -->
-  <div class="card" style="margin-top: 20px;">
-    <h2>📝 Enroll Student</h2>
+  <div class="card">
+    <h3>Enrollment</h3>
 
-    <label>Select Student:</label>
-    <select [(ngModel)]="selectedStudentId">
-      <option *ngFor="let s of students" [value]="s.id">
-        {{ s.name }} ({{ s.email }})
-      </option>
-    </select>
+    <label>
+      Student:
+      <select [(ngModel)]="selectedStudentId" name="studentId">
+        <option *ngFor="let student of students" [value]="student.id">{{ student.name }}</option>
+      </select>
+    </label>
 
-    <label>Select Course:</label>
-    <select [(ngModel)]="selectedCourseId">
-      <option *ngFor="let c of courses" [value]="c.id">
-        {{ c.title }} ({{ c.credits }} credits)
-      </option>
-    </select>
+    <label>
+      Course:
+      <select [(ngModel)]="selectedCourseId" name="courseId">
+        <option *ngFor="let course of courses" [value]="course.id">{{ course.title }}</option>
+      </select>
+    </label>
 
-    <button class="btn btn-primary" (click)="enrollNow()">Enroll Now</button>
+    <button (click)="enrollNow()">Enroll</button>
   </div>
 
-  <!-- ✅ Enrollment Table -->
-  <div class="card" *ngIf="enrollments.length > 0; else noEnroll">
-    <h2>📌 Enrollment List</h2>
-
-    <table class="table">
+  <div class="card">
+    <h3>Enrollment Records</h3>
+    <table class="table" *ngIf="enrollments.length; else emptyState">
       <thead>
         <tr>
           <th>ID</th>
           <th>Student</th>
           <th>Course</th>
           <th>Status</th>
+          <th>Date</th>
           <th>Action</th>
         </tr>
       </thead>
-
       <tbody>
-        <tr *ngFor="let e of enrollments">
-          <td>{{ e.id }}</td>
-          <td>{{ e.student.name }}</td>
-          <td>{{ e.course.title }}</td>
-          <td>{{ e.status }}</td>
-          <td>
-            <button class="btn btn-danger" (click)="removeEnrollment(e.id)">Remove</button>
-          </td>
+        <tr *ngFor="let enrollment of enrollments">
+          <td>{{ enrollment.id }}</td>
+          <td>{{ enrollment.student.name }}</td>
+          <td>{{ enrollment.course.title }}</td>
+          <td>{{ enrollment.status }}</td>
+          <td>{{ enrollment.enrolledOn | date: 'short' }}</td>
+          <td><button (click)="removeEnrollment(enrollment.id)">Drop</button></td>
         </tr>
       </tbody>
     </table>
+    <ng-template #emptyState>
+      <p>No enrollments yet.</p>
+    </ng-template>
   </div>
-
-  <ng-template #noEnroll>
-    <div class="card">
-      <p>No enrollments yet 😄</p>
-    </div>
-  </ng-template>
-
-</div>
+</section>

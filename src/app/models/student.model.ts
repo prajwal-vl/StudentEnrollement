@@ -1,13 +1,15 @@
-import { BaseModel } from "./base.model";
+import { BaseModel } from './base.model';
 
 export class StudentModel extends BaseModel {
   constructor(
     id: number,
     public name: string,
     public email: string,
-    public age: number
+    public age: number,
+    public department: string,
+    public joinedOn: string,
   ) {
-    super(id); // parent class constructor
+    super(id);
   }
 
   getInfo(): string {

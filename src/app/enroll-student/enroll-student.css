@@ -1,18 +1,8 @@
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 20px;
-}
-
-input, select {
-  width: 100%;
-  padding: 10px;
-  margin: 8px 0 15px 0;
-  border-radius: 10px;
-  border: 1px solid #d1d5db;
-  outline: none;
-}
-
-input:focus, select:focus {
-  border: 2px solid #2563eb;
-}
+.page { padding: 1rem; display: grid; gap: 1rem; }
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.card { border: 1px solid #ddd; border-radius: 8px; background: white; padding: 1rem; }
+input, select { width: 100%; padding: 0.5rem; margin: 0.35rem 0 0.75rem; }
+button { padding: 0.5rem 0.75rem; }
+small { color: #c62828; display: block; margin-bottom: 0.5rem; }
+.table { width: 100%; border-collapse: collapse; }
+th, td { border: 1px solid #ddd; padding: 0.5rem; }

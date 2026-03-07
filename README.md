@@ -1,59 +1,89 @@
-# StudentMANAGEMENTSstem
+# Student Course Enrollment and Management System
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.0.
+An Angular + TypeScript project that demonstrates student/course management, enrollment workflows, routing, forms, dependency injection, and reusable UI utilities.
 
-## Development server
+## Tech Stack
 
-To start a local development server, run:
+- Angular 21 (standalone components)
+- TypeScript
+- Angular Router
+- Angular Forms (template-driven + reactive)
+- HttpClient + RxJS Observables
+- Static mock JSON data (`public/mock-data`)
 
-```bash
-ng serve
+> Note: Angular Material package installation is blocked in this environment by registry policy, so this implementation uses standard Angular UI with reusable styling instead.
+
+## Features Implemented
+
+- **Student list page** (`/students`) with search/filter and student detail navigation.
+- **Student detail page** (`/students/:id`) using route parameters.
+- **Course list page** (`/courses`) with search/filter, currency formatting, and low-seat highlighting.
+- **Enrollment page** (`/enroll`) guarded by an auth route guard.
+- **Authentication toggle** in navbar to simulate page protection.
+- **Services + DI**:
+  - `StudentService` loads students with `HttpClient`.
+  - `CourseService` loads courses with `HttpClient`.
+  - `EnrollmentService` manages enrollment state via `BehaviorSubject`.
+- **Forms + validation**:
+  - Reactive form for student creation.
+  - Template-driven form for course creation.
+- **Custom pipe** for filtering by name/title/department.
+- **Custom directive** for highlighting courses with limited seats.
+- **HTTP interceptor** for centralized HTTP error logging.
+
+## Project Structure
+
+```text
+src/app
+├── app.config.ts
+├── app.routes.ts
+├── guards/
+├── directives/
+├── interceptors/
+├── models/
+├── pipes/
+├── services/
+├── student-list/
+├── student-detail/
+├── course-list/
+├── enroll-student/
+└── navbar/
+
+public/mock-data
+├── students.json
+└── courses.json
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Setup
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+1. Install dependencies:
 
 ```bash
-ng generate component component-name
+npm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+2. Run development server:
 
 ```bash
-ng generate --help
+npm run start -- --host 0.0.0.0 --port 4200
 ```
 
-## Building
+3. Open:
 
-To build the project run:
+```text
+http://localhost:4200
+```
+
+## Build
 
 ```bash
-ng build
+npm run build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Architecture Overview
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- **Routing layer**: `app.routes.ts` defines navigation and route guard protection.
+- **Data layer**: services fetch static JSON and expose observables for components.
+- **Presentation layer**: standalone components handle view rendering + user interactions.
+- **Domain models**: TypeScript classes (`StudentModel`, `CourseModel`, `EnrollmentModel`) enforce typed data handling.
+- **Cross-cutting concerns**: custom directive, custom pipe, and interceptor reduce duplication.

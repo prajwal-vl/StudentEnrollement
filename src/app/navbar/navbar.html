@@ -1,9 +1,8 @@
-<nav class="navbar">
-  <h2 class="logo">Student Enrollment</h2>
-
-  <div class="links">
-    <a routerLink="/students">Students</a>
-    <a routerLink="/courses">Courses</a>
-    <a routerLink="/enroll">Enroll</a>
-  </div>
+<nav>
+  <a routerLink="/students" routerLinkActive="active">Students</a>
+  <a routerLink="/courses" routerLinkActive="active">Courses</a>
+  <a routerLink="/enroll" routerLinkActive="active">Enroll</a>
+  <button (click)="toggleAuth()">
+    {{ authService.isAuthenticated() ? 'Logout (lock enroll)' : 'Login (unlock enroll)' }}
+  </button>
 </nav>

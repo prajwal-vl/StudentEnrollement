@@ -1,30 +1,35 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
+import { CommonModule, DatePipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+
 import { StudentModel } from '../models/student.model';
+import { StudentService } from '../services/student.service';
+import { SearchFilterPipe } from '../pipes/search-filter.pipe';
 
 @Component({
   selector: 'app-student-list',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule, RouterLink, SearchFilterPipe, DatePipe],
   templateUrl: './student-list.html',
-  styleUrl: './student-list.css'
+  styleUrl: './student-list.css',
 })
-export class StudentListComponent {
+export class StudentListComponent implements OnInit {
+  students: StudentModel[] = [];
+  filterQuery = '';
+  loading = true;
 
-  students: StudentModel[] = [
-    new StudentModel(1, 'Prajwal', 'prajwal@email.com', 20),
-    new StudentModel(2, 'Abhijith', 'abhijith@email.com', 21),
-    new StudentModel(3, 'Sharon', 'sharon@email.com', 19),
-    new StudentModel(4, 'Adithya', 'Adi@email.com', 22),
-  ];
+  constructor(private readonly studentService: StudentService) {}
 
-  showTable: boolean = true;
-
-  toggleTable() {
-    this.showTable = !this.showTable;
-  }
-
-  getStudentType(age: number): string {
-    return age >= 21 ? 'Senior' : 'Junior';
+  ngOnInit(): void {
+    this.studentService.getStudents().subscribe({
+      next: (students) => {
+        this.students = students;
+        this.loading = false;
+      },
+      error: () => {
+        this.loading = false;
+      },
+    });
   }
 }

@@ -1,27 +1,35 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
+import { CommonModule, CurrencyPipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+
 import { CourseModel } from '../models/course.model';
+import { CourseService } from '../services/course.service';
+import { SearchFilterPipe } from '../pipes/search-filter.pipe';
+import { LowSeatsHighlightDirective } from '../directives/low-seats-highlight.directive';
 
 @Component({
   selector: 'app-course-list',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule, SearchFilterPipe, LowSeatsHighlightDirective, CurrencyPipe],
   templateUrl: './course-list.html',
-  styleUrl: './course-list.css'
+  styleUrl: './course-list.css',
 })
-export class CourseListComponent {
+export class CourseListComponent implements OnInit {
+  courses: CourseModel[] = [];
+  filterQuery = '';
+  loading = true;
 
-  courses: CourseModel[] = [
-    new CourseModel(101, 'Angular Basics', 'Intro to Angular', 4),
-    new CourseModel(102, 'TypeScript Advanced', 'OOP + Type Safety', 3),
-    new CourseModel(103, 'Web Development', 'HTML CSS JS', 5),
-    new CourseModel(104, 'Database Fundamentals', 'Intro to Databases', 3),
-    new CourseModel(105, 'Backend with Node.js', 'Server-side Development', 4),
-  ];
+  constructor(private readonly courseService: CourseService) {}
 
-  selectedCourseId: number | null = null;
-
-  selectCourse(courseId: number) {
-    this.selectedCourseId = courseId;
+  ngOnInit(): void {
+    this.courseService.getCourses().subscribe({
+      next: (courses) => {
+        this.courses = courses;
+        this.loading = false;
+      },
+      error: () => {
+        this.loading = false;
+      },
+    });
   }
 }

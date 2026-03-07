@@ -1,8 +1,5 @@
-.senior {
-  background: #dcfce7;
-  font-weight: bold;
-}
-
-.junior {
-  background: #fef9c3;
-}
+.page { padding: 1rem; }
+.search-box { width: 100%; max-width: 420px; margin-bottom: 1rem; padding: 0.5rem; }
+.table { width: 100%; border-collapse: collapse; background: white; }
+th, td { border: 1px solid #ddd; padding: 0.75rem; text-align: left; }
+th { background: #f2f2f2; }
