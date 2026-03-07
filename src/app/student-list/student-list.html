@@ -1,42 +1,35 @@
-<div class="container">
+<section class="page">
+  <h2>Students</h2>
 
-  <div class="card">
-    <h2 style="margin-bottom: 15px;">👨‍🎓 Registered Students</h2>
+  <input
+    type="text"
+    [(ngModel)]="filterQuery"
+    placeholder="Filter by student name or department"
+    class="search-box"
+  />
 
-    <button class="btn btn-primary" (click)="toggleTable()">
-      {{ showTable ? 'Hide Students' : 'Show Students' }}
-    </button>
-  </div>
+  <p *ngIf="loading">Loading students...</p>
 
-  <div class="card" *ngIf="showTable; else noTable">
-    <table class="table">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Name</th>
-          <th>Email</th>
-          <th>Age</th>
-          <th>Type</th>
-        </tr>
-      </thead>
-
-      <tbody>
-        <tr *ngFor="let s of students"
-            [ngClass]="{ senior: s.age >= 21, junior: s.age < 21 }">
-          <td>{{ s.id }}</td>
-          <td>{{ s.name }}</td>
-          <td>{{ s.email }}</td>
-          <td>{{ s.age }}</td>
-          <td>{{ getStudentType(s.age) }}</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <ng-template #noTable>
-    <div class="card">
-      <p>No students table is shown right now ❌</p>
-    </div>
-  </ng-template>
-
-</div>
+  <table *ngIf="!loading" class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Department</th>
+        <th>Joined</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let student of students | searchFilter: filterQuery">
+        <td>{{ student.id }}</td>
+        <td>{{ student.name }}</td>
+        <td>{{ student.email }}</td>
+        <td>{{ student.department }}</td>
+        <td>{{ student.joinedOn | date }}</td>
+        <td><a [routerLink]="['/students', student.id]">View details</a></td>
+      </tr>
+    </tbody>
+  </table>
+</section>

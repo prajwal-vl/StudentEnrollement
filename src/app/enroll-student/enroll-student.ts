@@ -1,127 +1,121 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { Component, OnInit, inject } from '@angular/core';
+import { CommonModule, DatePipe } from '@angular/common';
+import { FormsModule, ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 
 import { StudentModel } from '../models/student.model';
 import { CourseModel } from '../models/course.model';
 import { EnrollmentModel } from '../models/enrollment.model';
+import { StudentService } from '../services/student.service';
+import { CourseService } from '../services/course.service';
+import { EnrollmentService } from '../services/enrollment.service';
 
 @Component({
   selector: 'app-enroll-student',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, DatePipe],
   templateUrl: './enroll-student.html',
-  styleUrl: './enroll-student.css'
+  styleUrl: './enroll-student.css',
 })
-export class EnrollStudentComponent {
-
-  // ✅ Student List
-  students: StudentModel[] = [
-    new StudentModel(1, 'Prajwal', 'prajwal@email.com', 20),
-    new StudentModel(2, 'Abhijith', 'abhijith@email.com', 21),
-  ];
-
-  // ✅ Course List
-  courses: CourseModel[] = [
-    new CourseModel(101, 'Angular Basics', 'Intro to Angular', 4),
-    new CourseModel(102, 'TypeScript Advanced', 'OOP + Type Safety', 3),
-  ];
-
-  // ✅ Selected IDs
-  selectedStudentId: number = this.students[0].id;
-  selectedCourseId: number = this.courses[0].id;
-
-  // ✅ Enrollment list
+export class EnrollStudentComponent implements OnInit {
+  students: StudentModel[] = [];
+  courses: CourseModel[] = [];
   enrollments: EnrollmentModel[] = [];
 
-  // ✅ Add Student Form
-  newStudentName: string = '';
-  newStudentEmail: string = '';
-  newStudentAge: number = 18;
+  selectedStudentId?: number;
+  selectedCourseId?: number;
 
-  // ✅ Add Course Form
-  newCourseTitle: string = '';
-  newCourseDescription: string = '';
-  newCourseCredits: number = 1;
+  addCourseModel = {
+    title: '',
+    description: '',
+    credits: 3,
+    department: '',
+  };
 
-  // ✅ Add Student Function
-  addStudent() {
-    if (!this.newStudentName || !this.newStudentEmail || !this.newStudentAge) {
-      alert("❌ Please fill all student fields");
-      return;
-    }
+  private readonly formBuilder = inject(FormBuilder);
 
-    const newId = this.students.length + 1;
+  readonly studentForm = this.formBuilder.group({
+    name: ['', [Validators.required, Validators.minLength(3)]],
+    email: ['', [Validators.required, Validators.email]],
+    age: [18, [Validators.required, Validators.min(16), Validators.max(60)]],
+    department: ['', [Validators.required]],
+  });
 
-    const student = new StudentModel(
-      newId,
-      this.newStudentName,
-      this.newStudentEmail,
-      this.newStudentAge
-    );
+  constructor(
+    private readonly studentService: StudentService,
+    private readonly courseService: CourseService,
+    private readonly enrollmentService: EnrollmentService,
+  ) {}
 
-    this.students.push(student);
+  ngOnInit(): void {
+    this.studentService.getStudents().subscribe((students) => {
+      this.students = students;
+      this.selectedStudentId = students[0]?.id;
+    });
 
-    // Auto select newly added student
-    this.selectedStudentId = student.id;
+    this.courseService.getCourses().subscribe((courses) => {
+      this.courses = courses;
+      this.selectedCourseId = courses[0]?.id;
+    });
 
-    // Clear form
-    this.newStudentName = '';
-    this.newStudentEmail = '';
-    this.newStudentAge = 18;
+    this.enrollmentService.getEnrollments().subscribe((enrollments) => {
+      this.enrollments = enrollments;
+    });
   }
 
-  // ✅ Add Course Function
-  addCourse() {
-    if (!this.newCourseTitle || !this.newCourseDescription || !this.newCourseCredits) {
-      alert("❌ Please fill all course fields");
+  addStudent(): void {
+    if (this.studentForm.invalid) {
+      this.studentForm.markAllAsTouched();
       return;
     }
 
-    const newId = 100 + this.courses.length + 1;
+    const value = this.studentForm.getRawValue();
+    const student = new StudentModel(
+      this.students.length + 1,
+      value.name ?? '',
+      value.email ?? '',
+      value.age ?? 18,
+      value.department ?? '',
+      new Date().toISOString(),
+    );
+
+    this.students = [...this.students, student];
+    this.selectedStudentId = student.id;
+    this.studentForm.reset({ age: 18 });
+  }
+
+  addCourse(): void {
+    if (!this.addCourseModel.title || !this.addCourseModel.department) {
+      return;
+    }
 
     const course = new CourseModel(
-      newId,
-      this.newCourseTitle,
-      this.newCourseDescription,
-      this.newCourseCredits
+      this.courses.length + 101,
+      this.addCourseModel.title,
+      this.addCourseModel.description,
+      this.addCourseModel.credits,
+      this.addCourseModel.department,
+      30,
+      30,
+      12000,
     );
 
-    this.courses.push(course);
-
-    // Auto select newly added course
+    this.courses = [...this.courses, course];
     this.selectedCourseId = course.id;
-
-    // Clear form
-    this.newCourseTitle = '';
-    this.newCourseDescription = '';
-    this.newCourseCredits = 1;
+    this.addCourseModel = { title: '', description: '', credits: 3, department: '' };
   }
 
-  // ✅ Enroll Function
-  enrollNow() {
-    const student = this.students.find(s => s.id === this.selectedStudentId);
-    const course = this.courses.find(c => c.id === this.selectedCourseId);
+  enrollNow(): void {
+    const student = this.students.find((item) => item.id === this.selectedStudentId);
+    const course = this.courses.find((item) => item.id === this.selectedCourseId);
 
     if (!student || !course) {
-      alert("❌ Select valid student and course");
       return;
     }
 
-    const newEnrollment = new EnrollmentModel(
-      this.enrollments.length + 1,
-      student,
-      course,
-      "ACTIVE"
-    );
-
-    this.enrollments.push(newEnrollment);
-
-    alert(`✅ ${student.name} enrolled in ${course.title}`);
+    this.enrollmentService.enrollStudent(student, course);
   }
 
-  // ✅ Remove Enrollment
-  removeEnrollment(id: number) {
-    this.enrollments = this.enrollments.filter(e => e.id !== id);
+  removeEnrollment(id: number): void {
+    this.enrollmentService.dropEnrollment(id);
   }
 }

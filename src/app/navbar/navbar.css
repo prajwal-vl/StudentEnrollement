@@ -1,28 +1,4 @@
-.navbar {
-  background: linear-gradient(90deg, #2563eb, #1e40af);
-  padding: 16px 40px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: white;
-  box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.15);
-}
-
-.logo {
-  font-size: 22px;
-  font-weight: bold;
-}
-
-.links a {
-  color: white;
-  margin-left: 20px;
-  text-decoration: none;
-  font-weight: 600;
-  padding: 8px 14px;
-  border-radius: 8px;
-  transition: 0.3s;
-}
-
-.links a:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
+nav { display: flex; gap: 1rem; align-items: center; padding: 1rem; background: #1a237e; color: white; }
+a { color: white; text-decoration: none; }
+.active { text-decoration: underline; font-weight: 600; }
+button { margin-left: auto; padding: 0.4rem 0.8rem; }
